@@ -44,7 +44,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-openai_client = AsyncOpenAI()
+openai_api_key = os.getenv("OPENAI_API_KEY")
+openai_client = AsyncOpenAI(api_key=openai_api_key) if openai_api_key else None
 
 # In-memory storage (would use PostgreSQL in production)
 claims_db: dict = {}
@@ -274,6 +275,8 @@ async def _ws_send(ws: WebSocket, msg: dict):
 
 async def speech_to_text(audio_bytes: bytes) -> str:
     logger.info(f"[STT] Processing {len(audio_bytes)} bytes")
+    if openai_client is None:
+        raise RuntimeError("OPENAI_API_KEY not configured")
     transcription = await openai_client.audio.transcriptions.create(
         file=("audio.webm", audio_bytes, "audio/webm"),
         model="whisper-1",
@@ -285,6 +288,8 @@ async def speech_to_text(audio_bytes: bytes) -> str:
 
 async def text_to_speech(text: str) -> bytes:
     logger.info(f"[TTS] Generating speech for: {text[:60]!r}…")
+    if openai_client is None:
+        raise RuntimeError("OPENAI_API_KEY not configured")
     response = await openai_client.audio.speech.create(
         model="tts-1",
         voice="marin",

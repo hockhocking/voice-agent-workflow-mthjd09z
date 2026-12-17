@@ -1,8 +1,8 @@
-fastapi>=0.109.0
-uvicorn>=0.27.0
-pydantic>=2.5.0
-livekit>=0.17.0
-livekit-api>=0.7.0
-python-dotenv>=1.0.0
-render_sdk>=0.6.0
-openai>=2.24.0
+fastapi==0.168.1
+uvicorn==0.58.0
+pydantic==2.14.4
+livekit==1.3.0
+livekit-api==2.0.1
+python-dotenv==1.2.4
+render_sdk==1.16.0
+openai==3.72.0
